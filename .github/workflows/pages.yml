@@ -61,8 +61,8 @@ jobs:
           curl --fail --location --retry 3 https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.23.2.tgz --output "$RUNNER_TEMP/onnxruntime-web-1.23.2.tgz"
           echo "0b8707d7efab9a2bea63564d66cad79e897cfd0bd627e5ae000488ffc1c45c7d  $RUNNER_TEMP/onnxruntime-web-1.23.2.tgz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/onnxruntime-web-1.23.2.tgz" --strip-components=2 -C _site/runtime package/dist/ort.wasm.min.mjs package/dist/ort-wasm-simd-threaded.mjs package/dist/ort-wasm-simd-threaded.wasm
-          curl --fail --location --retry 3 https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/LICENSE --output _site/runtime/LICENSE
-          curl --fail --location --retry 3 https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/ThirdPartyNotices.txt --output _site/runtime/ThirdPartyNotices.txt
+          curl --fail --location --retry 3 https://yuehpengchen.github.io/hip-ultrasound-editing/runtime/LICENSE --output _site/runtime/LICENSE
+          curl --fail --location --retry 3 https://yuehpengchen.github.io/hip-ultrasound-editing/runtime/ThirdPartyNotices.txt --output _site/runtime/ThirdPartyNotices.txt
           echo '69751720f611e37d1ce2fa3c6ebaa80f949014752636c5f8887a63d40feadcc7  _site/runtime/ort.wasm.min.mjs' | sha256sum --check
           echo '90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e  _site/runtime/ort-wasm-simd-threaded.mjs' | sha256sum --check
           echo '45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15  _site/runtime/ort-wasm-simd-threaded.wasm' | sha256sum --check
