@@ -1,12 +1,12 @@
-# Geometry-controlled hip ultrasound editing
+# Geometry-controlled Graf angle editing
 
-Browser-only research demonstration for **Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis**.
+Browser-only research demonstration for **Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound Using Direct Warping and Learned Local Synthesis**.
 
 Authors: Yueh-Peng Chen, Tzuo-Yau Fan, and Hsuan-Kai Kao (corresponding author).
 
 [Open the browser demonstration](https://yuehpengchen.github.io/hip-ultrasound-editing/). The public site, trained weights and exactly three examples are available. Genuine two-stage inference has been verified on the public site; no inference server is needed.
 
-The study compared direct thin-plate spline (TPS) warping with learned local synthesis. For each complete pair, we subtracted the detector reading for the −10° edit from the reading for the +10° edit (requested span: 20°). Mean α spans were 21.60° with TPS and 21.08° with synthesis (295 images). For β, the detector correctly ordered 274 of 287 synthesized pairs (95.5%), but the mean span was 10.79° with synthesis versus 20.10° with TPS.
+We developed a geometry-controlled framework for editing the bony (α) and cartilaginous (β) Graf angles independently in the same scan. Direct thin-plate spline (TPS) warping and learned local synthesis used identical target landmarks. For each complete pair, we subtracted the detector reading for the −10° edit from the reading for the +10° edit (requested span: 20°). Mean α spans were 21.60° with TPS and 21.08° with synthesis (295 images). For β, the detector correctly ordered 274 of 287 synthesized pairs (95.5%), but the mean span was 10.79° with synthesis versus 20.10° with TPS.
 
 The browser demonstrates learned synthesis. Direct TPS warping and paired measurements are part of the study, not browser controls. The [abstract and methods](https://yuehpengchen.github.io/hip-ultrasound-editing/#abstract) describe the comparison. The citation refers to the research demonstration. Manuscript and supplementary PDFs are not distributed here.
 

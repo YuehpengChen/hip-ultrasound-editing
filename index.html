@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare direct warping and learned local synthesis of Graf angles in infant hip ultrasound. Try local synthesis in your browser and explore paired α and β results.">
-  <title>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis</title>
+  <meta name="description" content="Explore geometry-controlled editing of Graf angles in infant hip ultrasound using direct warping and learned local synthesis. Try synthesis in your browser.">
+  <title>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound Using Direct Warping and Learned Local Synthesis</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="paper-header">
-  <h1>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: <span>Direct Warping Versus Learned Local Synthesis</span></h1>
+  <h1>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound <span>Using Direct Warping and Learned Local Synthesis</span></h1>
   <p class="authors"><span>Yueh-Peng Chen<sup>a,b,c</sup></span> <span>Tzuo-Yau Fan<sup>a,b,d</sup></span> <span>Hsuan-Kai Kao<sup>e,f,g,*</sup></span></p>
   <details class="affiliations"><summary>Affiliations</summary>
     <p><sup>a</sup> Center for Artificial Intelligence in Medicine, Chang Gung Memorial Hospital at Linkou, No. 5, Fuxing Street, Guishan District, Taoyuan City 333, Taiwan</p>
@@ -56,14 +56,15 @@
   </section>
   <section id="abstract" class="paper-section" aria-labelledby="abstract-heading">
     <h2 id="abstract-heading">Abstract</h2>
-    <p><strong>Objective:</strong> We compared direct warping and learned local synthesis for independently editing the bony (α) and cartilaginous (β) Graf angles in infant hip ultrasound. Using a fixed detector, we assessed whether edits preserved the intended ordering and full angular change.</p>
-    <p><strong>Methods:</strong> We retrospectively analyzed 2,192 images (826 infants). An analytical solver prescribed ±10° edits in α or β while fixing the iliac baseline and both roof-segment lengths. Across 323 test images (124 infants), we compared training-free thin-plate spline (TPS) warping and a generator trained on TPS targets (612 α and 609 β edits per method). In a post hoc analysis, we subtracted each −10° reading from its matched +10° reading to calculate the paired angular span (target 20°; positive values indicate correct ordering).</p>
+    <p><strong>Objective:</strong> We developed a geometry-controlled framework to independently edit the bony (α) and cartilaginous (β) Graf angles in infant hip ultrasound via direct warping or learned local synthesis, and evaluated with a fixed detector whether edited scans preserved ordering and angular magnitude.</p>
+    <p><strong>Methods:</strong> In 2,192 retrospective images (826 infants), an analytical solver prescribed ±10° edits in α or β while fixing the iliac baseline and both roof-segment lengths. On 323 test images (124 infants), we generated 612 α and 609 β edits each using training-free thin-plate spline (TPS) warping and a generator trained on TPS targets. In a post hoc analysis, subtracting each −10° reading from its matched +10° reading defined the paired angular span (target 20°; positive values indicate correct ordering).</p>
     <p><strong>Results:</strong> Mean absolute target errors for TPS and synthesis were 3.44° versus 3.32° for α and 5.18° versus 5.88° for β. During β edits, α changed less with synthesis (0.54° versus 0.88°). Mean α spans were 21.60° with TPS and 21.08° with synthesis (295 images). The detector correctly ordered 274/287 synthesized β pairs (95.5%), yet the mean span fell from 20.10° with TPS to 10.79° with synthesis (difference 9.31°, 95% confidence interval 8.39°–10.26°).</p>
-    <p><strong>Conclusion:</strong> Both methods yielded similar mean α spans, whereas for β, warping reproduced the target span on average while synthesis usually preserved ordering but nearly halved the measured change. Reporting both ordering and paired angular span exposes magnitude loss that directional accuracy alone conceals.</p>
+    <p><strong>Conclusion:</strong> Geometry-controlled editing reliably shifted α under both methods; for β, direct warping reproduced the target span on average, whereas synthesis preserved ordering but nearly halved the measured change. Reporting both ordering and paired angular span exposes magnitude loss that directional accuracy alone conceals.</p>
     <p><strong>Keywords:</strong> Hip joint; hip dysplasia; ultrasonography; image synthesis; anatomical landmarks</p>
   </section>
   <section id="method" class="paper-section" aria-labelledby="method-heading">
     <h2 id="method-heading">Method</h2>
+    <p>Our framework changes one Graf angle at a time within the same scan. Direct warping and learned local synthesis use the same target landmarks. For each method, we measured the error in the requested angle, the change in the other angle, and the grayscale change near the crop border.</p>
     <p><strong>Setting the angles.</strong> Five landmarks define the iliac baseline and the bony (α) and cartilaginous (β) roofs. For a numerical angle request, we fixed the two baseline endpoints (p1 and p2) and the lower ilium (p3). We rotated the bony roof about p3 to locate the new bony rim (p4*) and placed the labrum center (p5*) relative to that rim. The solver preserved both roof-segment lengths and the orientation branch of each line.</p>
     <p><strong>Direct warping.</strong> We centered a native 256 × 256-pixel crop on the mean position of the lower ilium, bony rim, and labrum. A thin-plate spline (TPS) moved the source echoes with the two roof segments while surrounding control points stayed fixed. We blended the warped crop with the source using a soft mask. This image served both as the training target for angle edits and as the direct, training-free comparison.</p>
     <p><strong>Learned local synthesis.</strong> The generator received the source crop, the soft edit mask, five landmark maps, and three line maps. In a single pass, it predicted grayscale intensities for the requested geometry. We blended the prediction with the source under the mask. Both methods left pixels outside the crop unchanged.</p>
@@ -82,7 +83,7 @@
     <h2 id="citation-heading">Citation</h2>
     <pre>@misc{chen_hip_ultrasound_editing,
   author = {Chen, Yueh-Peng and Fan, Tzuo-Yau and Kao, Hsuan-Kai},
-  title = {Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis},
+  title = {Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound Using Direct Warping and Learned Local Synthesis},
   howpublished = {Research demonstration},
   url = {https://yuehpengchen.github.io/hip-ultrasound-editing/}
 }</pre>
