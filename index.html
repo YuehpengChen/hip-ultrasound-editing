@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Client-side geometry-controlled infant hip ultrasound editing research demonstration.">
-  <title>Geometry-Controlled Editing of Infant Hip Ultrasound</title>
+  <meta name="description" content="Compare direct warping and learned local synthesis of Graf angles in infant hip ultrasound. Try local synthesis in your browser and explore paired α and β results.">
+  <title>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="paper-header">
-  <h1>Geometry-Controlled Editing of Infant Hip Ultrasound</h1>
-  <p class="authors">Yueh-Peng Chen<sup>a,b,c</sup> · Tzuo-Yau Fan<sup>a,b,d</sup> · Hsuan-Kai Kao<sup>e,f,g,*</sup></p>
+  <h1>Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: <span>Direct Warping Versus Learned Local Synthesis</span></h1>
+  <p class="authors"><span>Yueh-Peng Chen<sup>a,b,c</sup></span> <span>Tzuo-Yau Fan<sup>a,b,d</sup></span> <span>Hsuan-Kai Kao<sup>e,f,g,*</sup></span></p>
   <details class="affiliations"><summary>Affiliations</summary>
     <p><sup>a</sup> Center for Artificial Intelligence in Medicine, Chang Gung Memorial Hospital at Linkou, No. 5, Fuxing Street, Guishan District, Taoyuan City 333, Taiwan</p>
     <p><sup>b</sup> Master of Science Degree Program in Innovation for Smart Medicine, Chang Gung University, No. 259, Wenhua 1st Road, Guishan District, Taoyuan City 33302, Taiwan</p>
@@ -25,6 +25,7 @@
 <main>
   <section id="demo" class="demo-section" aria-labelledby="demo-heading">
   <h2 id="demo-heading">Interactive demo</h2>
+  <p class="demo-note">This demo uses learned local synthesis. Yellow markers show targets, not measured angles. See the <a href="#abstract">study results</a> for the comparison with direct warping.</p>
   <section class="import-bar" aria-label="Load image">
     <button id="choose-image" type="button">Upload image</button><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
     <div id="examples" class="examples"></div>
@@ -55,26 +56,33 @@
   </section>
   <section id="abstract" class="paper-section" aria-labelledby="abstract-heading">
     <h2 id="abstract-heading">Abstract</h2>
-    <p><strong>Objectives.</strong> Testing how automated infant hip ultrasound detectors react to isolated changes in Graf bony (α) or cartilaginous (β) roof angles is difficult across unrelated scans. We developed numerical angle-controlled local editing and tested what learned texture synthesis adds over training-free geometric warping.</p>
-    <p><strong>Materials and methods.</strong> Using 2,192 retrospective images (826 infants), an analytical solver prescribed roof landmarks while fixing the iliac baseline and segment lengths. Trained on thin-plate spline (TPS) warps, a single-pass generator resynthesized a native 256 × 256-pixel crop from target landmark and line maps, keeping surrounding pixels identical. Across 323 test images (124 infants), a fixed detector evaluated direct TPS warping and five generators on 612 α-only and 609 β-only requests; 30 images (179 edits) tested optional femoral head translation and boundary refinement.</p>
-    <p><strong>Results.</strong> Geometry maps reduced generator mean absolute error from 9.84° to 3.32° for α and 9.77° to 5.88° for β. Direct TPS warping achieved lower β error (5.18° versus 5.88°) and smaller β shift during α edits (4.41° versus 5.41°), with α errors of 3.44° versus 3.32° (95% confidence interval, −0.11° to 0.36°). The generator better stabilized α during β edits (0.54° versus 0.88°) and lowered border change (0.10 versus 0.30 8-bit gray levels). Optional head operations worsened α error (3.39° to 3.96°).</p>
-    <p><strong>Conclusion.</strong> Training-free TPS warping and geometry-conditioned synthesis offer complementary strengths—β fidelity versus α stability and learned local texture—providing paired within-image test cases for detector evaluation and future blinded clinician studies.</p>
+    <p><strong>Objective:</strong> We compared direct warping and learned local synthesis for independently editing the bony (α) and cartilaginous (β) Graf angles in infant hip ultrasound. Using a fixed detector, we assessed whether edits preserved the intended ordering and full angular change.</p>
+    <p><strong>Methods:</strong> We retrospectively analyzed 2,192 images (826 infants). An analytical solver prescribed ±10° edits in α or β while fixing the iliac baseline and both roof-segment lengths. Across 323 test images (124 infants), we compared training-free thin-plate spline (TPS) warping and a generator trained on TPS targets (612 α and 609 β edits per method). In a post hoc analysis, we subtracted each −10° reading from its matched +10° reading to calculate the paired angular span (target 20°; positive values indicate correct ordering).</p>
+    <p><strong>Results:</strong> Mean absolute target errors for TPS and synthesis were 3.44° versus 3.32° for α and 5.18° versus 5.88° for β. During β edits, α changed less with synthesis (0.54° versus 0.88°). Mean α spans were 21.60° with TPS and 21.08° with synthesis (295 images). The detector correctly ordered 274/287 synthesized β pairs (95.5%), yet the mean span fell from 20.10° with TPS to 10.79° with synthesis (difference 9.31°, 95% confidence interval 8.39°–10.26°).</p>
+    <p><strong>Conclusion:</strong> Both methods yielded similar mean α spans, whereas for β, warping reproduced the target span on average while synthesis usually preserved ordering but nearly halved the measured change. Reporting both ordering and paired angular span exposes magnitude loss that directional accuracy alone conceals.</p>
+    <p><strong>Keywords:</strong> Hip joint; hip dysplasia; ultrasonography; image synthesis; anatomical landmarks</p>
   </section>
   <section id="method" class="paper-section" aria-labelledby="method-heading">
     <h2 id="method-heading">Method</h2>
-    <p>Our angle-controlled method uses a grayscale image, five source landmarks and requested bony roof and cartilage roof angles, α* and β*. A fixed 256 × 256 native-pixel crop is centered on the mean source position of p3, p4 and p5, with its origin shifted inside the image. The angle solver keeps p1, p2 and p3 fixed and rotates the roof segments to construct p4* and p5*. It preserves both source segment lengths and their directional branches.</p>
-    <p>Five point maps and three finite-line-segment maps encode the requested geometry. These eight maps, the source crop and a soft edit mask form the generator input. The mask covers source and target roof neighborhoods and includes source and target head neighborhoods when a head-diameter annotation H is available. We blend the prediction locally with the source and return the crop to its original position. Grayscale pixels outside the crop remain unchanged before overlays or format conversion.</p>
-    <p>Reconstruction uses the source crop as its reference; angle editing uses a thin-plate-spline reference constructed from the requested landmarks. Training combines pixel, VGG, adversarial, feature-matching, cycle-pixel and cycle-VGG losses. The matched generator comparison uses the same data, initialization and optimization conditions across five configurations; constructed references are not anatomical ground truth.</p>
-    <p>For optional head-texture translation, H defines source center f and radius. The baseline-parallel unit axis u points toward p4 relative to p3; its perpendicular v points toward f relative to p3. Both axes remain fixed at the source geometry. With source baseline length L and Δα = α* − α, the prescribed target is f* = f + Δα L (−0.0124 u − 0.0131 v). The coefficients describe pooled cross-sectional geometry, not a longitudinal developmental trajectory.</p>
-    <p>Nearest-neighbor backward sampling translates the original source texture to the prescribed head position. Blending weights decrease near the requested measurement lines. An optional second call to the same generator refines the target head boundary. These operations prescribe texture placement; they do not measure achieved anatomy. Their net benefit remains unresolved in the current evaluation.</p>
-    <p>The study uses a fixed three-line UNet++ detector to measure angles in edited images separately from the requested landmarks. The abstract's geometry-map comparison concerns matched generators trained with and without those maps. Full-method evaluation changes α while keeping β fixed; full-method β requests and simultaneous angle changes remain unassessed. Independent anatomical, clinical and educational validation is still needed.</p>
-    <p>This browser demonstration decodes three predicted Graf-line heatmaps into five proposed source points for review and confirmation; H is annotated manually. Direct landmark dragging and manual head targets are interface extensions, not separately evaluated manuscript results. Identity between the public ONNX models and the study evaluation versions has not been verified. The public resources demonstrate inference and interaction, not the complete training and evaluation pipelines. No clinical use is intended.</p>
+    <p><strong>Setting the angles.</strong> Five landmarks define the iliac baseline and the bony (α) and cartilaginous (β) roofs. For a numerical angle request, we fixed the two baseline endpoints (p1 and p2) and the lower ilium (p3). We rotated the bony roof about p3 to locate the new bony rim (p4*) and placed the labrum center (p5*) relative to that rim. The solver preserved both roof-segment lengths and the orientation branch of each line.</p>
+    <p><strong>Direct warping.</strong> We centered a native 256 × 256-pixel crop on the mean position of the lower ilium, bony rim, and labrum. A thin-plate spline (TPS) moved the source echoes with the two roof segments while surrounding control points stayed fixed. We blended the warped crop with the source using a soft mask. This image served both as the training target for angle edits and as the direct, training-free comparison.</p>
+    <p><strong>Learned local synthesis.</strong> The generator received the source crop, the soft edit mask, five landmark maps, and three line maps. In a single pass, it predicted grayscale intensities for the requested geometry. We blended the prediction with the source under the mask. Both methods left pixels outside the crop unchanged.</p>
+    <p><strong>Paired measurements.</strong> We requested −10° and +10° changes to one angle at a time, keeping the other target fixed. A fixed UNet++ detector measured the angles in the full images before overlays. For each complete pair, the +10° reading minus the −10° reading gave the paired angular span. A positive span meant the readings were correctly ordered; a span of 20° matched the requested change. The analysis included 295 images for α and 287 for β, with 269 contributing to both.</p>
+    <p><strong>Optional operations.</strong> The main comparison used no femoral head inputs. In a separate experiment with 179 α edits on 30 images, we held β fixed and tested femoral head translation and boundary refinement. Mean absolute α error was 3.39° with the generator alone and 3.96° with both operations enabled.</p>
+    <p><strong>Using the demo.</strong> The three de-identified examples have saved landmarks. For a local image, review the five proposed landmarks and select <b>Confirm points</b>. To exclude head inputs, open <b>Landmarks</b> and select <b>Remove H</b>. To try a β edit, set <b>Target α*</b> to the displayed source α, clear <b>Keep source β</b>, set the target β, and select <b>Run</b>. Dragging target points directly is a separate interactive option that can change segment lengths.</p>
+    <p><strong>Data availability.</strong> The <a href="https://github.com/YuehpengChen/hip-ultrasound-editing" target="_blank" rel="noopener">public repository</a> provides the browser interface, inference code, and geometry tests. The interactive models run locally in your browser. Institutional privacy restrictions limit access to the clinical dataset to approved research within the institution. The complete training and evaluation code remains internal.</p>
+    <details>
+      <summary>Training and optional femoral head controls</summary>
+      <p>We trained the generator to reproduce the source for reconstruction and the TPS target for angle edits. The forward pass combined pixel, perceptual, adversarial, and feature-matching losses. A cycle pass back to the source geometry used pixel and perceptual losses. The study compared the reference generator with four variants that omitted selected losses or geometry maps.</p>
+      <p>For head translation, the annotated diameter H defines the source center f and radius. The baseline-parallel unit axis u points toward p4 relative to p3, and its perpendicular v points toward f relative to p3. With baseline length L and Δα = α* − α, the prescribed target is f* = f + Δα L (−0.0124 u − 0.0131 v). The coefficients describe pooled cross-sectional geometry.</p>
+      <p>Nearest-neighbor sampling translates the source texture. Blending weights decrease near the roof lines, and an optional second generator pass refines the head boundary. Manually moving the head target overrides the calculated position in this demo.</p>
+    </details>
   </section>
   <section id="citation" class="paper-section" aria-labelledby="citation-heading">
     <h2 id="citation-heading">Citation</h2>
     <pre>@misc{chen_hip_ultrasound_editing,
   author = {Chen, Yueh-Peng and Fan, Tzuo-Yau and Kao, Hsuan-Kai},
-  title = {Geometry-Controlled Editing of Infant Hip Ultrasound},
+  title = {Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis},
   howpublished = {Research demonstration},
   url = {https://yuehpengchen.github.io/hip-ultrasound-editing/}
 }</pre>

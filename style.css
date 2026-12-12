@@ -1,8 +1,11 @@
 *{box-sizing:border-box}
 body{margin:16px auto;padding:0 16px;max-width:1440px;background:white;color:black;font:14px/1.4 Arial,sans-serif}
 .paper-header{text-align:center;margin:0 0 22px}
-h1{font-size:26px;line-height:1.2;font-weight:normal;margin:0 0 10px}
-.authors{font-size:15px;margin:0 0 8px}
+h1{font-size:26px;line-height:1.2;font-weight:normal;max-width:920px;margin:0 auto 10px;text-wrap:balance}
+@media(min-width:820px){h1 span{display:block}}
+.authors{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;font-size:15px;margin:0 0 8px}
+.authors span{white-space:nowrap}
+@media(max-width:470px){nav{max-width:290px;margin:auto}.authors{column-gap:12px}}
 sup{font-size:.7em;margin-left:2px}
 .affiliations{font-size:12px;margin:0 auto 12px;max-width:900px}
 .affiliations summary{display:inline-block}
@@ -11,6 +14,8 @@ nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px}
 a{color:#222;text-underline-offset:3px}
 .paper-section{max-width:1040px;margin:30px auto 0;scroll-margin-top:12px}
 .paper-section p{line-height:1.6;margin:0}
+.paper-section p+p{margin-top:10px}
+.demo-note{margin:0 0 14px;line-height:1.5;color:#333}
 .demo-section{scroll-margin-top:12px}
 .method-figure img{display:block;width:100%;height:auto}
 .method-figure figcaption{font-size:12px;margin-top:8px}

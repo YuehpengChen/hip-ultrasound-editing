@@ -1,12 +1,14 @@
 # Geometry-controlled hip ultrasound editing
 
-Browser-only research demonstration for **Geometry-Controlled Editing of Infant Hip Ultrasound**.
+Browser-only research demonstration for **Geometry-Controlled Editing of Graf Angles in Infant Hip Ultrasound: Direct Warping Versus Learned Local Synthesis**.
 
-Authors: Yueh-Peng Chen, Tzuo-Yau Fan, Hsuan-Kai Kao.
+Authors: Yueh-Peng Chen, Tzuo-Yau Fan, and Hsuan-Kai Kao (corresponding author).
 
 [Open the browser demonstration](https://yuehpengchen.github.io/hip-ultrasound-editing/). The public site, trained weights and exactly three examples are available. Genuine two-stage inference has been verified on the public site; no inference server is needed.
 
-The paper presentation includes the manuscript title, authors, affiliations, manuscript abstract and a source-grounded method summary. Manuscript and supplementary PDFs are not published through this website. The citation describes this research demonstration, not an accepted journal publication.
+The study compared direct thin-plate spline (TPS) warping with learned local synthesis. For each complete pair, we subtracted the detector reading for the −10° edit from the reading for the +10° edit (requested span: 20°). Mean α spans were 21.60° with TPS and 21.08° with synthesis (295 images). For β, the detector correctly ordered 274 of 287 synthesized pairs (95.5%), but the mean span was 10.79° with synthesis versus 20.10° with TPS.
+
+The browser demonstrates learned synthesis. Direct TPS warping and paired measurements are part of the study, not browser controls. The [abstract and methods](https://yuehpengchen.github.io/hip-ultrasound-editing/#abstract) describe the comparison. The citation refers to the research demonstration. Manuscript and supplementary PDFs are not distributed here.
 
 The app accepts a locally selected PNG/JPEG/WebP and first runs the existing Graf-line model through ONNX Runtime Web. Three predicted line heatmaps are decoded into five initial source landmarks. Review and adjust those landmarks, then press Confirm points to fix the source geometry. Press Run separately to apply the current request, using local image blending and, when enabled with an H annotation, head-texture translation and boundary refinement. The line model does not predict H1/H2 or the femoral-head centre; its optional diameter endpoints must be annotated manually. The three examples use their saved source annotations and do not automatically run the detector. There is no inference server and no image-upload API. Uploaded pixels stay in the browser.
 
@@ -46,7 +48,7 @@ The browser keeps its existing ONNX exports and control ranges. Identity between
 
 ## Research limits
 
-The initial detector landmarks are proposals that require review and confirmation. The decoder rejects missing, non-finite, degenerate or weak line outputs; its minimum raw heatmap peak of 0.05 is a software guard, not a calibrated confidence score or a clinical accuracy threshold. Target landmarks and head displacement describe requested controls, not re-measured output anatomy. Neither model diagnoses dysplasia, establishes clinical Graf classification or guarantees achieved angles. Independent anatomical, clinical and educational validation remains necessary. The net benefit of optional head-texture translation and boundary refinement remains unresolved. The full method was evaluated for α changes with β fixed; full-method β requests and simultaneous angle changes remain unassessed. Do not use generated images for clinical decisions.
+The initial detector landmarks are proposals that require review and confirmation. The decoder rejects missing, non-finite, degenerate or weak line outputs; its minimum raw heatmap peak of 0.05 is a software guard, not a calibrated confidence score or a clinical accuracy threshold. Target landmarks and head displacement describe requested controls, not re-measured output anatomy. Neither model diagnoses dysplasia, establishes clinical Graf classification or guarantees achieved angles. Independent anatomical, clinical and educational validation remains necessary. The main comparison used 323 test images and changed α or β separately without head inputs. A separate experiment tested optional head translation and boundary refinement on 30 of these images (179 α edits with β fixed). Mean absolute α error was 3.39° with the generator alone and 3.96° with both operations enabled. Do not use generated images for clinical decisions.
 
 The three examples are verified disjoint from the training filename groups and have no source-file or native-crop pixel duplicates with the training images. Filename groups are not verified patient identifiers; this is not a claim of independent patient-level validation.
 
